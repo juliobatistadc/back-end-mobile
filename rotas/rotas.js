@@ -1,0 +1,16 @@
+import { Router } from "express";
+import { createNewUser, getAllUsers, login } from "../handlers/user.js";
+import { createMeasure, getAllMeasures, getOneMeasure, getAllMeasuresFromUser } from "../handlers/measure.js"
+import { verifyToken } from "./protectedRoute.js"
+import { verifyValidMeasures } from "../midlewares/measureMidlewares.js";
+import { verifyUniqueEmail } from "../midlewares/userMidlewares.js";
+
+const router = Router();
+
+router.route("/measure").get(verifyToken, getAllMeasures);
+router.route("/measure/user/:alunoId").get(getAllMeasuresFromUser).post(verifyToken, verifyValidMeasures, createMeasure);
+router.route("/measure/:id").get(getOneMeasure);
+router.route("/user").get(verifyToken, getAllUsers).post(verifyUniqueEmail, createNewUser);
+router.route("/login").post(login);
+
+export default router
