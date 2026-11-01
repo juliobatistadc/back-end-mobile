@@ -14,6 +14,22 @@ const getAllMeasures = async (req, res) => {
     }
 }
 
+const getAllMeasures2 = async (req, res, next) => {
+    const limit = req.query.limit || 10
+    const offset = (req.query.page - 1 || 0) * limit || 0
+    
+    console.log("query: ", limit, offset)
+    
+    try {
+        const measures = await Measure.findAll({ offset: Number(offset), limit: Number(limit) })
+        req.locals.Allmeasures = measures;
+    } catch (e) {
+        return res.json({ success: false, data: null })
+    }
+    
+    next();
+}
+
 const getOneMeasure = async (req, res) => {
     const pk = req.params.id
 
@@ -53,6 +69,7 @@ const createMeasure = async (req, res) => {
 
 export {
     getAllMeasures,
+    getAllMeasures2,
     getOneMeasure,
     createMeasure,
     getAllMeasuresFromUser

@@ -1,9 +1,10 @@
 import { Router } from "express";
 import { createNewUser, getAllUsers, login } from "../handlers/user.js";
-import { createMeasure, getAllMeasures, getOneMeasure, getAllMeasuresFromUser } from "../handlers/measure.js"
+import { createMeasure, getAllMeasures, getAllMeasures2, getOneMeasure, getAllMeasuresFromUser } from "../handlers/measure.js"
 import { verifyToken } from "./protectedRoute.js"
 import { verifyValidMeasures } from "../midlewares/measureMidlewares.js";
 import { verifyUniqueEmail } from "../midlewares/userMidlewares.js";
+import { getRedisData, setRedisData, invalidatCache} from "../midlewares/redisMidlewares.js"
 
 const router = Router();
 
@@ -12,5 +13,7 @@ router.route("/measure/user/:alunoId").get(getAllMeasuresFromUser).post(verifyTo
 router.route("/measure/:id").get(getOneMeasure);
 router.route("/user").get(verifyToken, getAllUsers).post(verifyUniqueEmail, createNewUser);
 router.route("/login").post(login);
+
+router.route("/measure2").get(getRedisData, getAllMeasures2, setRedisData);
 
 export default router

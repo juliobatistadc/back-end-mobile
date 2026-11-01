@@ -1,8 +1,11 @@
+import 'dotenv/config';
 import express from 'express';
 import connect from "./sync.js";
 import rotas from './rotas/rotas.js';
 import cors from "cors";
 import cookieParser from "cookie-parser";
+
+import "./redis/config/redis.js"
 
 const app = express();
 app.use(cors({
