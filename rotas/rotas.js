@@ -9,7 +9,7 @@ import { getRedisData, setRedisData, invalidatCache} from "../midlewares/redisMi
 const router = Router();
 
 router.route("/measure").get(verifyToken, getAllMeasures);
-router.route("/measure/user/:alunoId").get(getAllMeasuresFromUser).post(verifyValidMeasures, createMeasure);
+router.route("/measure/user/:alunoId").get(getAllMeasuresFromUser).post(verifyToken, verifyValidMeasures, createMeasure);
 router.route("/measure/:id").get(getOneMeasure);
 router.route("/user").get(verifyToken, getAllUsers).post(verifyUniqueEmail, createNewUser);
 router.route("/login").post(login);
