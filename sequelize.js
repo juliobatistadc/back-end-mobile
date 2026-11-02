@@ -10,6 +10,7 @@ const dbPortWriter = process.env.DB_PORT_WRITER;
 console.log(dbName)
 const sequelize = new Sequelize(dbName, null, null, {
   dialect: 'mysql',
+  password: dbPassword,
   replication: {
     read: [
       {
@@ -26,7 +27,6 @@ const sequelize = new Sequelize(dbName, null, null, {
     write: {
       port: dbPortWriter,
       username: dbUser,
-      password: dbPassword,
       host: dbHost,
     }
   }

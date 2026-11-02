@@ -18,15 +18,15 @@ const getAllMeasures2 = async (req, res, next) => {
     const limit = req.query.limit || 10
     const offset = (req.query.page - 1 || 0) * limit || 0
     
-    console.log("query: ", limit, offset)
-    
     try {
         const measures = await Measure.findAll({ offset: Number(offset), limit: Number(limit) })
-        req.locals.Allmeasures = measures;
+        console.log(res.locals)
+        res.locals.Allmeasures = measures;
+        console.log(res.locals)
     } catch (e) {
         return res.json({ success: false, data: null })
     }
-    
+
     next();
 }
 
@@ -56,7 +56,6 @@ const createMeasure = async (req, res) => {
     try {
         const { alunoId } = req.params
         if (!alunoId) return res.json({ success: false, data: "Informe o id do aluno" });
-
         const newMeasure = req.body;
         newMeasure.UserId = alunoId;
         const created = await Measure.create(newMeasure)
