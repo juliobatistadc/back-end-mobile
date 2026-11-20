@@ -1,7 +1,7 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../sequelize.js"
 
-class Measures extends Model { }
+class Measures extends Model {}
 
 Measures.init(
     {
@@ -52,7 +52,7 @@ Measures.init(
     },
     {
         sequelize,
-        modelName: 'Measures',
+        modelName: 'measures',
     },
 );
 

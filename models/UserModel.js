@@ -15,7 +15,7 @@ User.init(
         },
         email: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: false,
         },
         password: {
             type: DataTypes.STRING,
@@ -24,7 +24,7 @@ User.init(
     },
     {
         sequelize,
-        modelName: 'User',
+        modelName: 'user',
         indexes: [
             {
                 unique: true,
