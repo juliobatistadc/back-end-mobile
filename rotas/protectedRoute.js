@@ -21,6 +21,27 @@ const verifyToken = async (req, res, next) => {
     }
 }
 
+const logged = (req, res) => {
+    try {
+        const cookies = req.headers.cookie.split("; ")
+        const cookiesList = []
+    
+        for(const cookie of cookies){
+            cookiesList.push(cookie.split("="))
+        }
+    
+        const cookiesObject = Object.fromEntries(cookiesList)
+        const valid = jwt.decode(cookiesObject.token, "secret")
+    
+        if (!valid) return res.json({ success: false, data: "usuário não autenticado ou token inválido" })
+    
+        res.json({success: true, data: valid});
+    } catch (e) {
+        res.json({ success: false, data: "usuário não autenticado ou token inválido" })
+    }
+}
+
 export {
-    verifyToken
+    verifyToken,
+    logged
 }
