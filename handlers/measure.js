@@ -4,8 +4,6 @@ const getAllMeasures = async (req, res) => {
     const limit = req.query.limit || 10
     const offset = (req.query.page - 1 || 0) * limit || 0
 
-    console.log("query: ", limit, offset)
-
     try {
         const measures = await Measure.findAll({ offset: Number(offset), limit: Number(limit) })
         res.json({ success: true, data: measures })
@@ -20,11 +18,9 @@ const getAllMeasures2 = async (req, res, next) => {
     
     try {
         const measures = await Measure.findAll({ offset: Number(offset), limit: Number(limit) })
-        console.log(res.locals)
         res.locals.Allmeasures = measures;
-        console.log(res.locals)
     } catch (e) {
-        return res.json({ success: false, data: null })
+        console.log(e.message)
     }
 
     next();

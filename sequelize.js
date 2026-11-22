@@ -7,7 +7,6 @@ const dbPortReader1 = process.env.DB_PORT_READER1;
 const dbPortReader2 = process.env.DB_PORT_READER2;
 const dbPortWriter = process.env.DB_PORT_WRITER;
 
-console.log(dbName)
 const sequelize = new Sequelize(dbName, null, null, {
   dialect: 'mysql',
   password: dbPassword,

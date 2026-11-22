@@ -5,6 +5,11 @@ class AlimentConsumed extends Model { }
 
 AlimentConsumed.init(
     {
+        id: {
+            type: DataTypes.INTEGER,
+            primaryKey: true,
+            autoIncrement: true,
+        },
         portion: {
             type: DataTypes.FLOAT(6, 2),
             allowNull: false,
