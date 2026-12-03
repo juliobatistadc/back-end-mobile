@@ -7,18 +7,18 @@ class User extends Model { }
 User.init(
     {
         firstName: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(100),
             allowNull: false,
         },
         lastName: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(100),
         },
         email: {
             type: DataTypes.STRING,
             allowNull: false,
         },
         password: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(150),
             allowNull: false
         }
     },

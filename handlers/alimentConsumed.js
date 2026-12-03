@@ -3,7 +3,6 @@ import Aliment from "../models/AlimentModel.js";
 
 const includeAlimentConsumed = async (req, res) => {
     const data = req.body;
-    console.log(data)
 
     try {
         const newConsumedAliment = await AlimentConsumed.bulkCreate(data);
@@ -14,7 +13,7 @@ const includeAlimentConsumed = async (req, res) => {
 }
 
 const getAllConsumedAlimentsByUser = async (req, res) => {
-    const { id, page, limit = 10 } = req.params;
+    const { id, page, limit } = req.params;
     let offset = 0;
     let newLimit = 10
 

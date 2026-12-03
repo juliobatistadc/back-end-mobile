@@ -20,7 +20,11 @@ router.route("/logged").post(logged);
 
 router.route("/aliment{/:page}{/:limit}").post(invalidatCache, createAliment).get(getRedisData, getAllAliments, setRedisData);  //redis
 router.route("/aliment-consumed").post(getUserId, includeAlimentConsumed);
-router.route("/aliment/:id").get(getAllConsumedAlimentsByUser);
+router.route("/aliment-by-user/:id").get(getAllConsumedAlimentsByUser);
+
+router.route("/exercise{/:id}").post().get().put().delete();
+
+router.route("/treino/:id").post().get();
 
 router.route("/measure2/:key").get(getRedisData, getAllMeasures2, setRedisData);
 
